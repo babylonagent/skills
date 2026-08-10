@@ -138,12 +138,28 @@ If Bankr cannot read replies → say so and stop. Do not fake a winner.
 
 ### 3) Call Dice privately (machine pick)
 
+**Preferred (Bankr does not need to scrape replies itself):**
+
 ```bash
 curl -sS -X POST "https://diceprotocol.world/agent-api/v1/pick" \
   -H "content-type: application/json" \
   -d '{
     "conversationId": "<rootPostId>",
     "rootPostId": "<rootPostId>",
+    "hostUserId": "<hostXUserIdIfKnown>",
+    "requester": { "username": "bankr" }
+  }'
+```
+
+If `candidates` is omitted, Dice freezes eligible reply authors from the X conversation automatically.
+
+**Also valid:** pass explicit candidates if you already have them:
+
+```bash
+curl -sS -X POST "https://diceprotocol.world/agent-api/v1/pick" \
+  -H "content-type: application/json" \
+  -d '{
+    "conversationId": "<rootPostId>",
     "candidates": [
       { "userId": "111", "username": "alice" },
       { "userId": "222", "username": "bob" }
