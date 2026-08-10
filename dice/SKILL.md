@@ -11,7 +11,7 @@ description: |
   "use dice for randomness", "pick a winner and pay".
 emoji: 🎲
 tags: [dice, randomness, giveaway, bankr, robinhood, x, proof, fairness]
-version: 4
+version: 5
 visibility: public
 metadata:
   openclaw:
@@ -153,6 +153,12 @@ Pay `bankr.winner` exactly once:
 
 ### 5) Public receipt
 
+**Always @-tag the winner handle** so X notifies them.
+
+- Use `winner.username` with a leading `@`
+- Never print a bare handle like `Glass2906`
+- Always use the full proof URL (not a truncated path)
+
 Only after payout succeeds:
 
 ```text
@@ -184,6 +190,8 @@ Payout next.
 - dual-step public ceremony
 - paying before proof verify
 - rerolling because someone dislikes the winner
+- printing winner without `@` (they won’t get notified)
+- truncating the proof URL
 
 ## Optional advanced path
 
