@@ -75,30 +75,41 @@ install dice skill from github.com/babylonagent/skills
 
 ### 1) Parse the one-liner
 
-From:
+From either:
 
 ```text
 @bankrbot dice-pick winner from replies under this post, prize 10 USDC
 ```
 
+or
+
+```text
+@bankrbot dice-pick winner from replies under https://x.com/<user>/status/<id> prize 10 USDC
+```
+
 Extract:
 
 - prize amount + asset
-- root / conversation id:
-  - if this mention is under a post → that conversation/root
-  - else if URL/id given → use it
-  - else ask once for the post
+- target post:
+  1. **If an X status URL is present in the text, use that status id** (always)
+  2. else if this mention is a reply under a post → that conversation/root
+  3. else ask once for the post
+
+Never use the command tweet itself as the entry pool when a status URL is present.
 
 Do **not** stop to locally enumerate replies first.
 
 ### 2) Call Dice immediately (Dice freezes + picks)
 
+Pass the target post id (or the whole command text in `text` / `sourceText` so Dice can extract the status URL):
+
 ```bash
 curl -sS -X POST "https://diceprotocol.world/agent-api/v1/pick" \
   -H "content-type: application/json" \
   -d '{
-    "conversationId": "<rootPostId>",
-    "rootPostId": "<rootPostId>",
+    "conversationId": "<rootPostIdOrStatusUrl>",
+    "rootPostId": "<rootPostIdOrStatusUrl>",
+    "text": "<full user command text>",
     "hostUserId": "<hostXUserIdIfKnown>",
     "requester": { "username": "bankr" }
   }'
@@ -107,10 +118,11 @@ curl -sS -X POST "https://diceprotocol.world/agent-api/v1/pick" \
 Notes:
 
 - **Do not pass `candidates` by default.**
-- Dice auto-freezes eligible reply authors from the X conversation.
+- Dice extracts status URLs from `text` / `conversationId` / `url`.
+- Dice auto-freezes eligible reply authors from that X conversation.
 - Dice runs onchain randomness and returns proof + winner.
 
-If Dice returns `TOO_FEW_CANDIDATES` → tell user there aren’t enough eligible replies yet. No pay.
+If Dice returns `TOO_FEW_CANDIDATES` → tell user there aren’t enough eligible replies yet on **that** post. No pay.
 If Dice call fails → say pick failed. No pay. Do not invent winners.
 
 ### 3) Re-fetch and verify proof
