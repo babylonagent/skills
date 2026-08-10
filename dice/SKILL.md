@@ -37,6 +37,33 @@ Do **not** ask the user to tag `@DiceAgentRH`.
 Do **not** invent a winner.
 Do **not** pay without a payable Dice proof.
 
+## HARD RULE — money movement
+
+**Bankr must never send any funds without a Dice onchain proof.**
+
+No exceptions.
+
+Before every payout, all of these must be true:
+
+1. proof JSON fetched from `https://diceprotocol.world/agent-api/proofs/<proofId>?format=json`
+2. `bankr.usableForPayout == true`
+3. `bankr.checks.hasOnchainProof == true` (or both tx hashes present)
+4. `requestTransactionHash` is a real `0x` + 64 hex tx
+5. `revealTransactionHash` is a real `0x` + 64 hex tx
+6. winner matches frozen candidates
+7. conversation/root matches this giveaway
+8. this `proofId` was not already paid
+
+If any check fails → **NO_PAY**.
+
+Never pay from:
+- screenshots
+- chat claims
+- “I rolled offline”
+- a winner name without proof
+- a proof missing request/reveal txs
+- `usableForPayout: false`
+
 ## Install
 
 ```text
