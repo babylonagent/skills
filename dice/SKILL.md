@@ -26,13 +26,22 @@ metadata:
 
 ## Product rule
 
-**Users only say:**
+**Users only say (as a reply under the giveaway post):**
 
 ```text
 @bankrbot dice-pick winner from replies under this post, prize 10 USDC
 ```
 
 That must just work.
+
+**Never ask users for:**
+- X status URLs
+- candidate lists
+- website hops
+- tagging `@DiceAgentRH`
+- multi-step operator instructions
+
+If this mention is a reply under the giveaway post, that parent conversation/root is the entry pool. Dice reads that post’s replies (same capability as a direct `@DiceAgentRH` pick-from-replies on TL).
 
 ## Correct ownership
 
@@ -75,27 +84,19 @@ install dice skill from github.com/babylonagent/skills
 
 ### 1) Parse the one-liner
 
-From either:
+From the one public line (reply under the giveaway post):
 
 ```text
 @bankrbot dice-pick winner from replies under this post, prize 10 USDC
 ```
 
-or
-
-```text
-@bankrbot dice-pick winner from replies under https://x.com/<user>/status/<id> prize 10 USDC
-```
-
 Extract:
 
 - prize amount + asset
-- target post:
-  1. **If an X status URL is present in the text, use that status id** (always)
-  2. else if this mention is a reply under a post → that conversation/root
-  3. else ask once for the post
-
-Never use the command tweet itself as the entry pool when a status URL is present.
+- target post = **parent conversation/root of this Bankr mention**
+  - if user said "under this post" and this is a reply, use that parent root
+  - never use the Bankr command tweet itself as the entry pool
+  - never ask the user for links/URLs/candidate lists
 
 Do **not** stop to locally enumerate replies first.
 
