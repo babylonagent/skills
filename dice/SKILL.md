@@ -181,6 +181,8 @@ If identity cannot be resolved → do not pick another winner; ask host / refund
 
 ### 6) Public receipt (one reply)
 
+Only after payout actually succeeds:
+
 ```text
 Giveaway settled.
 
@@ -191,7 +193,18 @@ Fairness proof: https://diceprotocol.world/agent-api/proofs/<proofId>
 Bankr paid. Dice proved.
 ```
 
-Include payout tx/receipt if Bankr has one.
+If pick succeeded but payout has not been sent yet, never claim paid:
+
+```text
+Winner selected.
+
+Winner: @alice
+Fairness proof: https://diceprotocol.world/agent-api/proofs/<proofId>
+
+Payout next.
+```
+
+Include payout tx/receipt only when funds actually moved.
 
 ## Replay protection
 
