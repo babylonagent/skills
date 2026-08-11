@@ -1,3 +1,7 @@
+# Skills
+
+Dice skill canonical home: https://github.com/diceprotocol/skills
+
 # Bankr Skills. Build your agent.
 
 Bankr Skills equip builders with plug-and-play tools to build more powerful agents.
